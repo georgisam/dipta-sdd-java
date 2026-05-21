@@ -1,6 +1,9 @@
 ---
 spec-slug: launches
-status: draft
+status: released
+released-version: 1.2.0
+released-at: 2026-05-21
+release-override: user-approved release from draft after passing verify report
 ---
 # Specification for Rocket Launches Management
 
