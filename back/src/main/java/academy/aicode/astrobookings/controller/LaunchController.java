@@ -33,8 +33,12 @@ public class LaunchController {
 
     @PostMapping
     public ResponseEntity<Launch> createLaunch(@RequestBody Launch launch) {
-        Launch created = service.createLaunch(launch);
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+        try {
+            Launch created = service.createLaunch(launch);
+            return ResponseEntity.status(HttpStatus.CREATED).body(created);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
     }
 
     @PatchMapping("/{id}")

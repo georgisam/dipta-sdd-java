@@ -12,9 +12,11 @@ import java.util.UUID;
 @Service
 public class LaunchService {
     private final LaunchRepository repository;
+    private final RocketService rocketService;
 
-    public LaunchService(LaunchRepository repository) {
+    public LaunchService(LaunchRepository repository, RocketService rocketService) {
         this.repository = repository;
+        this.rocketService = rocketService;
     }
 
     public List<Launch> getAllLaunches() {
@@ -26,6 +28,7 @@ public class LaunchService {
     }
 
     public Launch createLaunch(Launch launch) {
+        validateRocketId(launch.getRocketId());
         launch.setStatus(LaunchStatus.created);
         return repository.save(launch);
     }
@@ -45,5 +48,11 @@ public class LaunchService {
         launch.setStatus(launchData.getStatus());
 
         return repository.save(launch);
+    }
+
+    private void validateRocketId(UUID rocketId) {
+        if (rocketId == null || rocketService.getRocketById(rocketId).isEmpty()) {
+            throw new IllegalArgumentException("Valid rocket ID is required");
+        }
     }
 }

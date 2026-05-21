@@ -1,0 +1,15 @@
+{
+  "createLaunch": {
+    "status": "created"
+  },
+  "updateLaunch": {
+    "status": "confirmed"
+  },
+  "cancelledLaunch": {
+    "status": "cancelled",
+    "updateStatus": 400
+  },
+  "invalidRocketId": {
+    "status": 400
+  }
+}

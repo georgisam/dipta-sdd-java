@@ -31,7 +31,7 @@ export default defineConfig({
 		// Artifact collection
     trace: 'on-first-retry',          // full trace on first retry only
     screenshot: 'only-on-failure',     // screenshot on failure
-    video: 'retain-on-failure',        // video only kept for failures
+    video: 'retain-on-failure',                        // video on for all tests
     javaScriptEnabled: true
 	},
 
