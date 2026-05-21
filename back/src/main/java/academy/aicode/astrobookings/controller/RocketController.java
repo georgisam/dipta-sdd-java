@@ -32,17 +32,17 @@ public class RocketController {
     }
 
     @PostMapping
-    public ResponseEntity<Rocket> createRocket(@RequestBody Rocket rocket) {
+    public ResponseEntity<?> createRocket(@RequestBody Rocket rocket) {
         try {
             Rocket created = service.createRocket(rocket);
             return ResponseEntity.status(HttpStatus.CREATED).body(created);
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().build();
+            return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Rocket> updateRocket(@PathVariable UUID id, @RequestBody Rocket rocket) {
+    public ResponseEntity<?> updateRocket(@PathVariable UUID id, @RequestBody Rocket rocket) {
         try {
             Rocket updated = service.updateRocket(id, rocket);
             return ResponseEntity.ok(updated);
@@ -50,7 +50,7 @@ public class RocketController {
             if (e.getMessage().equals("Rocket not found")) {
                 return ResponseEntity.notFound().build();
             }
-            return ResponseEntity.badRequest().build();
+            return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 

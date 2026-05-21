@@ -65,7 +65,8 @@ public class RocketControllerTest {
         mockMvc.perform(post("/rockets")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(rocket)))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(content().string("Invalid data"));
     }
 
     @Test

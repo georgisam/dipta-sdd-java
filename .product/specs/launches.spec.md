@@ -1,5 +1,6 @@
 ---
 spec-slug: launches
+status: draft
 ---
 # Specification for Rocket Launches Management
 

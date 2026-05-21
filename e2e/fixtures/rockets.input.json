@@ -1,0 +1,30 @@
+{
+  "createRocket": {
+    "name": "Atlas Nova",
+    "capacity": 5,
+    "range": "Moon"
+  },
+  "catalogRockets": [
+    {
+      "name": "Helios One",
+      "capacity": 3,
+      "range": "Earth"
+    },
+    {
+      "name": "Ares Voyager",
+      "capacity": 8,
+      "range": "Mars"
+    }
+  ],
+  "updateRocket": {
+    "name": "Atlas Nova Prime",
+    "capacity": 6,
+    "range": "Mars"
+  },
+  "invalidRocket": {
+    "name": "",
+    "capacity": 10,
+    "range": null
+  },
+  "nonexistentId": "00000000-0000-0000-0000-000000000999"
+}

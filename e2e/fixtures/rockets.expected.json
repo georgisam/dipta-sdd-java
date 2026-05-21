@@ -1,0 +1,24 @@
+{
+  "createRocket": {
+    "capacityText": "5 passengers",
+    "range": "Moon",
+    "status": "Operational"
+  },
+  "catalog": {
+    "count": 2
+  },
+  "updateRocket": {
+    "capacityText": "6 passengers",
+    "range": "Mars"
+  },
+  "decommission": {
+    "status": "Decommissioned"
+  },
+  "invalidRocket": {
+    "status": 400,
+    "requiresMessage": true
+  },
+  "notFound": {
+    "status": 404
+  }
+}

@@ -1,3 +1,7 @@
+---
+spec-slug: rockets
+status: done
+---
 # Rockets Fleet Management
 
 ## Problem definition
@@ -28,9 +32,9 @@
 — A button to decommission a rocket.
 
 ## Acceptance and Release
-— [ ] IF a new rocket is registered with valid data, THEN it should be added to the catalog.
-— [ ] IF the rocket catalog is consulted, THEN it should display all registered rockets.
-— [ ] IF a rocket's operational data is updated, THEN the changes should be reflected in the catalog.
-— [ ] IF a rocket is decommissioned, THEN it should no longer be available for future launches.
-— [ ] WHEN invalid data is provided, THEN the system should return appropriate error messages.
-— [ ] WHEN a rocket is found by its ID, THEN the system should return a not found error.
+— [x] IF a new rocket is registered with valid data, THEN it should be added to the catalog.
+— [x] IF the rocket catalog is consulted, THEN it should display all registered rockets.
+— [x] IF a rocket's operational data is updated, THEN the changes should be reflected in the catalog.
+— [x] IF a rocket is decommissioned, THEN it should no longer be available for future launches.
+— [x] WHEN invalid data is provided, THEN the system should return appropriate error messages.
+— [x] WHEN a rocket is found by its ID, THEN the system should return a not found error.

@@ -1,5 +1,6 @@
 ---
 spec-slug: booking
+status: draft
 ---
 # Specification for Passenger Booking
 

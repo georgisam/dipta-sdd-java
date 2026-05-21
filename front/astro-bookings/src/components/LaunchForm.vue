@@ -5,7 +5,7 @@
       <div class="form-group">
         <label for="rocket-select" class="label-md">Rocket</label>
         <select id="rocket-select" v-model="form.rocketId" required :disabled="isEditing" class="input-field">
-          <option v-for="rocket in rockets" :key="rocket.id" :value="rocket.id">
+          <option v-for="rocket in availableRockets" :key="rocket.id" :value="rocket.id">
             {{ rocket.name }}
           </option>
         </select>
@@ -58,6 +58,9 @@ export default {
   computed: {
     isEditing() {
       return !!this.launch;
+    },
+    availableRockets() {
+      return this.rockets.filter((rocket) => !rocket.decommissioned || rocket.id === this.form.rocketId);
     }
   },
   watch: {
@@ -71,7 +74,7 @@ export default {
           this.form = { ...val, launchTime: formattedDate };
         } else {
           this.form = {
-            rocketId: this.rockets.length > 0 ? this.rockets[0].id : '',
+            rocketId: this.getDefaultRocketId(),
             launchTime: '',
             pricePerTicket: 1000,
             minimumOccupancy: 1,
@@ -79,9 +82,28 @@ export default {
           };
         }
       }
+    },
+    rockets: {
+      immediate: true,
+      handler() {
+        if (this.isEditing) {
+          return;
+        }
+
+        const nextRocket = this.availableRockets[0];
+        const hasSelectedRocket = this.availableRockets.some((rocket) => rocket.id === this.form.rocketId);
+
+        if (!hasSelectedRocket) {
+          this.form.rocketId = nextRocket ? nextRocket.id : '';
+        }
+      }
     }
   },
   methods: {
+    getDefaultRocketId() {
+      const nextRocket = this.rockets.find((rocket) => !rocket.decommissioned);
+      return nextRocket ? nextRocket.id : '';
+    },
     async submit() {
       try {
         if (this.isEditing) {
