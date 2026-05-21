@@ -1,0 +1,19 @@
+{
+  "createRocket": {
+    "name": "Verifier Rocket",
+    "capacity": 6,
+    "range": "Moon"
+  },
+  "createLaunch": {
+    "launchTime": "2030-01-15T10:30:00",
+    "pricePerTicket": 250000,
+    "minimumOccupancy": 4
+  },
+  "updateLaunch": {
+    "launchTime": "2030-01-16T11:45:00",
+    "pricePerTicket": 275000,
+    "minimumOccupancy": 5,
+    "status": "confirmed"
+  },
+  "invalidRocketId": "00000000-0000-0000-0000-000000000999"
+}

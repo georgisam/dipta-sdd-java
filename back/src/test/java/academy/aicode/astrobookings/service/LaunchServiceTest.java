@@ -17,29 +17,45 @@ import static org.mockito.Mockito.*;
 public class LaunchServiceTest {
 
     private LaunchRepository repository;
+    private RocketService rocketService;
     private LaunchService service;
 
     @BeforeEach
     void setUp() {
         repository = mock(LaunchRepository.class);
-        service = new LaunchService(repository);
+        rocketService = mock(RocketService.class);
+        service = new LaunchService(repository, rocketService);
     }
 
     @Test
     void shouldSetStatusToCreatedOnLaunchCreation() {
         Launch launch = new Launch();
-        launch.setRocketId(UUID.randomUUID());
+        UUID rocketId = UUID.randomUUID();
+        launch.setRocketId(rocketId);
         launch.setLaunchTime(LocalDateTime.now().plusDays(10));
         launch.setPricePerTicket(100.0);
         launch.setMinimumOccupancy(5);
         launch.setStatus(null);
 
+        when(rocketService.getRocketById(rocketId)).thenReturn(Optional.of(mock()));
         when(repository.save(any(Launch.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         Launch created = service.createLaunch(launch);
 
         assertEquals(LaunchStatus.created, created.getStatus());
         verify(repository).save(launch);
+    }
+
+    @Test
+    void shouldRejectLaunchCreationWhenRocketDoesNotExist() {
+        Launch launch = new Launch();
+        UUID rocketId = UUID.randomUUID();
+        launch.setRocketId(rocketId);
+
+        when(rocketService.getRocketById(rocketId)).thenReturn(Optional.empty());
+
+        assertThrows(IllegalArgumentException.class, () -> service.createLaunch(launch));
+        verify(repository, never()).save(any());
     }
 
     @Test
