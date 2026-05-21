@@ -1,6 +1,6 @@
 # Session 6.
 
-## 1. Verifiy 
+## 1. Verify 
 
 ### 1.1. Playwright
 

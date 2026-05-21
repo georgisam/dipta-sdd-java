@@ -25,6 +25,8 @@ Given a specification file, write and run E2E tests that cover all acceptance cr
 
 ### Step 1: Clarify the input
 - [ ] If the spec or framework is unclear, ask the minimum questions needed before proceeding.
+- [ ] Verify presence of fixtures: `e2e/fixtures/{slug}.input.json` and `e2e/fixtures/{slug}.expected.json`.
+  - If missing, create reasonable default fixtures before writing tests so verification is repeatable.
 
 ### Step 2: Review acceptance criteria
 - [ ] Read the specification and identify all acceptance criteria to be verified.
@@ -33,6 +35,7 @@ Given a specification file, write and run E2E tests that cover all acceptance cr
 - [ ] Write tests covering all acceptance criteria, including edge cases.
 - [ ] Follow the Arrange-Act-Assert pattern where applicable.
 - [ ] Prioritize tests that run in isolation with no external dependencies.
+ - [ ] Use fixtures for test data and expected outputs: read inputs from `e2e/fixtures/{slug}.input.json` and assertions from `e2e/fixtures/{slug}.expected.json`.
 
 ### Step 4: Run and verify
 - [ ] Ensure the application is running and in a testable state.
